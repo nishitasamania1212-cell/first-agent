@@ -1,0 +1,251 @@
+# github
+
+- Type ID: `github`
+- Kind: `action`
+- Credentials: required as `credentials: { name, id }`; `name` must be one of: `github`, `github_oauth`, `github_app`
+- Feedback mock: required
+
+Resolve the credential through [integration selection](integrations.md); never ask the user to copy a credential ID.
+
+## Props
+
+- `resource`: options; required
+  - Values: `pullRequest`, `branch`, `issue`, `repo`, `org`, `gitBlob`, `gitTree`, `gitCommit`, `commitStatus`, `file`, `action`, `search`
+- `operation`: options; required; when resource=pullRequest
+  - Values: `list`, `get`, `create`, `close`, `merge`, `listComments`, `createComment`, `createInlineComment`, `createReview`, `requestReviewers`
+- `operation`: options; required; when resource=branch
+  - Values: `list`, `get`, `delete`
+- `operation`: options; required; when resource=issue
+  - Values: `create`, `list`, `get`, `update`, `close`, `addLabels`, `createComment`
+- `operation`: options; required; when resource=repo
+  - Values: `getContents`, `create`
+- `operation`: options; required; when resource=org
+  - Values: `list`
+- `operation`: options; required; when resource=gitBlob
+  - Values: `create`, `get`
+- `operation`: options; required; when resource=gitTree
+  - Values: `create`, `get`
+- `operation`: options; required; when resource=gitCommit
+  - Values: `create`
+- `operation`: options; required; when resource=commitStatus
+  - Values: `create`, `list`, `getCombined`
+- `operation`: options; required; when resource=file
+  - Values: `createOrUpdate`
+- `operation`: options; required; when resource=action
+  - Values: `dispatch`
+- `operation`: options; required; when resource=search
+  - Values: `issuesAndPRs`
+- `owner`: string; required; when resource=pullRequest, operation=list
+- `repo`: string; required; when resource=pullRequest, operation=list
+- `state`: options; optional; when resource=pullRequest, operation=list
+  - Values: `open`, `closed`, `all`
+- `limit`: number; required; when resource=pullRequest, operation=list
+- `output`: options; optional; when resource=pullRequest, operation=list
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=pullRequest, operation=list
+  - Values: `id`, `number`, `title`, `state`, `body`, `user`, `base`, `head`, `draft`, `merged`, `mergeable`, `merged_at`, `requested_reviewers`, `labels`, `assignees`, `created_at`, `updated_at`, `closed_at`, `html_url`
+- `owner`: string; required; when resource=pullRequest, operation=close
+- `repo`: string; required; when resource=pullRequest, operation=close
+- `pullNumber`: number; required; when resource=pullRequest, operation=close
+- `owner`: string; required; when resource=pullRequest, operation=create
+- `repo`: string; required; when resource=pullRequest, operation=create
+- `title`: string; required; when resource=pullRequest, operation=create
+- `head`: string; required; when resource=pullRequest, operation=create
+- `base`: string; required; when resource=pullRequest, operation=create
+- `body`: string; optional; when resource=pullRequest, operation=create
+- `draft`: boolean; optional; when resource=pullRequest, operation=create
+- `owner`: string; required; when resource=pullRequest, operation=get
+- `repo`: string; required; when resource=pullRequest, operation=get
+- `pullNumber`: number; required; when resource=pullRequest, operation=get
+- `output`: options; optional; when resource=pullRequest, operation=get
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=pullRequest, operation=get
+  - Values: `id`, `number`, `title`, `state`, `body`, `user`, `base`, `head`, `draft`, `merged`, `mergeable`, `merged_at`, `requested_reviewers`, `labels`, `assignees`, `created_at`, `updated_at`, `closed_at`, `html_url`
+- `owner`: string; required; when resource=pullRequest, operation=merge
+- `repo`: string; required; when resource=pullRequest, operation=merge
+- `pullNumber`: number; required; when resource=pullRequest, operation=merge
+- `mergeMethod`: options; optional; when resource=pullRequest, operation=merge
+  - Values: `merge`, `squash`, `rebase`
+- `commitTitle`: string; optional; when resource=pullRequest, operation=merge
+- `commitMessage`: string; optional; when resource=pullRequest, operation=merge
+- `waitForMergeability`: boolean; optional; when resource=pullRequest, operation=merge
+- `owner`: string; required; when resource=pullRequest, operation=listComments
+- `repo`: string; required; when resource=pullRequest, operation=listComments
+- `pullNumber`: number; required; when resource=pullRequest, operation=listComments
+- `limit`: number; required; when resource=pullRequest, operation=listComments
+- `output`: options; optional; when resource=pullRequest, operation=listComments
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=pullRequest, operation=listComments
+  - Values: `id`, `body`, `user`, `created_at`, `updated_at`, `html_url`
+- `owner`: string; required; when resource=pullRequest, operation=createComment
+- `repo`: string; required; when resource=pullRequest, operation=createComment
+- `pullNumber`: number; required; when resource=pullRequest, operation=createComment
+- `body`: string; required; when resource=pullRequest, operation=createComment
+- `owner`: string; required; when resource=pullRequest, operation=createInlineComment
+- `repo`: string; required; when resource=pullRequest, operation=createInlineComment
+- `pullNumber`: number; required; when resource=pullRequest, operation=createInlineComment
+- `commitId`: string; required; when resource=pullRequest, operation=createInlineComment
+- `path`: string; required; when resource=pullRequest, operation=createInlineComment
+- `line`: number; required; when resource=pullRequest, operation=createInlineComment
+- `start_line`: number; optional; when resource=pullRequest, operation=createInlineComment
+- `side`: options; optional; when resource=pullRequest, operation=createInlineComment
+  - Values: `RIGHT`, `LEFT`
+- `start_side`: options; optional; when resource=pullRequest, operation=createInlineComment
+  - Values: `RIGHT`, `LEFT`
+- `body`: string; required; when resource=pullRequest, operation=createInlineComment
+- `owner`: string; required; when resource=pullRequest, operation=createReview
+- `repo`: string; required; when resource=pullRequest, operation=createReview
+- `pullNumber`: number; required; when resource=pullRequest, operation=createReview
+- `event`: options; required; when resource=pullRequest, operation=createReview
+  - Values: `APPROVE`, `REQUEST_CHANGES`, `COMMENT`
+- `body`: string; optional; when resource=pullRequest, operation=createReview
+- `commitId`: string; optional; when resource=pullRequest, operation=createReview
+- `comments`: json; optional; when resource=pullRequest, operation=createReview
+- `owner`: string; required; when resource=pullRequest, operation=requestReviewers
+- `repo`: string; required; when resource=pullRequest, operation=requestReviewers
+- `pullNumber`: number; required; when resource=pullRequest, operation=requestReviewers
+- `reviewers`: string; optional; when resource=pullRequest, operation=requestReviewers
+- `teamReviewers`: string; optional; when resource=pullRequest, operation=requestReviewers
+- `owner`: string; required; when resource=branch, operation=list
+- `repo`: string; required; when resource=branch, operation=list
+- `limit`: number; required; when resource=branch, operation=list
+- `output`: options; optional; when resource=branch, operation=list
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=branch, operation=list
+  - Values: `name`, `commit`, `protected`, `protection`
+- `owner`: string; required; when resource=branch, operation=delete
+- `repo`: string; required; when resource=branch, operation=delete
+- `branch`: string; required; when resource=branch, operation=delete
+- `owner`: string; required; when resource=branch, operation=get
+- `repo`: string; required; when resource=branch, operation=get
+- `branch`: string; required; when resource=branch, operation=get
+- `output`: options; optional; when resource=branch, operation=get
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=branch, operation=get
+  - Values: `name`, `commit`, `protected`, `protection`
+- `owner`: string; required; when resource=issue, operation=create
+- `repo`: string; required; when resource=issue, operation=create
+- `title`: string; required; when resource=issue, operation=create
+- `body`: string; optional; when resource=issue, operation=create
+- `labels`: string; optional; when resource=issue, operation=create
+- `assignees`: string; optional; when resource=issue, operation=create
+- `owner`: string; required; when resource=issue, operation=list
+- `repo`: string; required; when resource=issue, operation=list
+- `state`: options; optional; when resource=issue, operation=list
+  - Values: `open`, `closed`, `all`
+- `limit`: number; required; when resource=issue, operation=list
+- `output`: options; optional; when resource=issue, operation=list
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=issue, operation=list
+  - Values: `id`, `number`, `title`, `state`, `body`, `user`, `labels`, `assignees`, `milestone`, `comments`, `locked`, `created_at`, `updated_at`, `closed_at`, `html_url`
+- `owner`: string; required; when resource=issue, operation=get
+- `repo`: string; required; when resource=issue, operation=get
+- `issueNumber`: number; required; when resource=issue, operation=get
+- `output`: options; optional; when resource=issue, operation=get
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=issue, operation=get
+  - Values: `id`, `number`, `title`, `state`, `body`, `user`, `labels`, `assignees`, `milestone`, `comments`, `locked`, `created_at`, `updated_at`, `closed_at`, `html_url`
+- `owner`: string; required; when resource=issue, operation=update
+- `repo`: string; required; when resource=issue, operation=update
+- `issueNumber`: number; required; when resource=issue, operation=update
+- `title`: string; optional; when resource=issue, operation=update
+- `body`: string; optional; when resource=issue, operation=update
+- `state`: options; optional; when resource=issue, operation=update
+  - Values: `noChange`, `open`, `closed`
+- `labels`: string; optional; when resource=issue, operation=update
+- `clearLabels`: boolean; optional; when resource=issue, operation=update
+- `assignees`: string; optional; when resource=issue, operation=update
+- `clearAssignees`: boolean; optional; when resource=issue, operation=update
+- `owner`: string; required; when resource=issue, operation=close
+- `repo`: string; required; when resource=issue, operation=close
+- `issueNumber`: number; required; when resource=issue, operation=close
+- `owner`: string; required; when resource=issue, operation=addLabels
+- `repo`: string; required; when resource=issue, operation=addLabels
+- `issueNumber`: number; required; when resource=issue, operation=addLabels
+- `labels`: string; required; when resource=issue, operation=addLabels
+- `owner`: string; required; when resource=issue, operation=createComment
+- `repo`: string; required; when resource=issue, operation=createComment
+- `issueNumber`: number; required; when resource=issue, operation=createComment
+- `body`: string; required; when resource=issue, operation=createComment
+- `owner`: string; required; when resource=repo, operation=getContents
+- `repo`: string; required; when resource=repo, operation=getContents
+- `path`: string; required; when resource=repo, operation=getContents
+- `ref`: string; optional; when resource=repo, operation=getContents
+- `isOrganization`: boolean; optional; when resource=repo, operation=create
+- `orgName`: string; required; when isOrganization=true, resource=repo, operation=create
+- `name`: string; required; when resource=repo, operation=create
+- `description`: string; optional; when resource=repo, operation=create
+- `private`: boolean; optional; when resource=repo, operation=create
+- `is_template`: boolean; optional; when resource=repo, operation=create
+- `owner`: string; required; when resource=gitBlob, operation=create
+- `repo`: string; required; when resource=gitBlob, operation=create
+- `content`: string; required; when resource=gitBlob, operation=create
+- `encoding`: options; optional; when resource=gitBlob, operation=create
+  - Values: `utf-8`, `base64`
+- `owner`: string; required; when resource=gitBlob, operation=get
+- `repo`: string; required; when resource=gitBlob, operation=get
+- `file_sha`: string; required; when resource=gitBlob, operation=get
+- `owner`: string; required; when resource=gitTree, operation=create
+- `repo`: string; required; when resource=gitTree, operation=create
+- `tree`: json; required; when resource=gitTree, operation=create
+- `base_tree`: string; optional; when resource=gitTree, operation=create
+- `owner`: string; required; when resource=gitTree, operation=get
+- `repo`: string; required; when resource=gitTree, operation=get
+- `tree_sha`: string; required; when resource=gitTree, operation=get
+- `recursive`: boolean; optional; when resource=gitTree, operation=get
+- `owner`: string; required; when resource=gitCommit, operation=create
+- `repo`: string; required; when resource=gitCommit, operation=create
+- `message`: string; required; when resource=gitCommit, operation=create
+- `tree`: string; required; when resource=gitCommit, operation=create
+- `parents`: string; required; when resource=gitCommit, operation=create
+- `owner`: string; required; when resource=commitStatus, operation=list
+- `repo`: string; required; when resource=commitStatus, operation=list
+- `ref`: string; required; when resource=commitStatus, operation=list
+- `limit`: number; required; when resource=commitStatus, operation=list
+- `output`: options; optional; when resource=commitStatus, operation=list
+  - Values: `simple`, `raw`, `fields`
+- `fields`: checkbox; required; when output=fields, resource=commitStatus, operation=list
+  - Values: `id`, `url`, `state`, `description`, `target_url`, `context`, `created_at`, `updated_at`, `creator`
+- `owner`: string; required; when resource=commitStatus, operation=create
+- `repo`: string; required; when resource=commitStatus, operation=create
+- `sha`: string; required; when resource=commitStatus, operation=create
+- `state`: options; required; when resource=commitStatus, operation=create
+  - Values: `error`, `failure`, `pending`, `success`
+- `target_url`: string; optional; when resource=commitStatus, operation=create
+- `description`: string; optional; when resource=commitStatus, operation=create
+- `context`: string; optional; when resource=commitStatus, operation=create
+- `owner`: string; required; when resource=commitStatus, operation=getCombined
+- `repo`: string; required; when resource=commitStatus, operation=getCombined
+- `ref`: string; required; when resource=commitStatus, operation=getCombined
+- `owner`: string; required; when resource=file, operation=createOrUpdate
+- `repo`: string; required; when resource=file, operation=createOrUpdate
+- `path`: string; required; when resource=file, operation=createOrUpdate
+- `message`: string; required; when resource=file, operation=createOrUpdate
+- `content`: string; required; when resource=file, operation=createOrUpdate
+- `sha`: string; optional; when resource=file, operation=createOrUpdate
+- `branch`: string; optional; when resource=file, operation=createOrUpdate
+- `owner`: string; required; when resource=action, operation=dispatch
+- `repo`: string; required; when resource=action, operation=dispatch
+- `workflowId`: string; required; when resource=action, operation=dispatch
+- `ref`: string; required; when resource=action, operation=dispatch
+- `inputs`: json; optional; when resource=action, operation=dispatch
+- `q`: string; required; when resource=search, operation=issuesAndPRs
+- `sort`: options; optional; when resource=search, operation=issuesAndPRs
+  - Values: `best-match`, `comments`, `reactions`, `created`, `updated`
+- `order`: options; optional; when resource=search, operation=issuesAndPRs
+  - Values: `desc`, `asc`
+- `pauseAfterExecution`: boolean; optional
+
+## Example
+
+```ts
+new Step({
+  id: 'github',
+  name: 'github',
+  type: 'github',
+  credentials: { name: 'github', id: 'credential-id' },
+  params: { /* use the required props and conditional values above */ },
+});
+```
+
+Further reading: [Culvii github node](https://culvii.com/docs/nodes/connectors/github/).

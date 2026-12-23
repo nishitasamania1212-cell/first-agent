@@ -1,0 +1,4 @@
+interface:
+  display_name: "Culvii"
+  short_description: "Build Culvii agents, workflows, and surfaces"
+  default_prompt: "Use $culvii to build and validate a Culvii agent or workflow."

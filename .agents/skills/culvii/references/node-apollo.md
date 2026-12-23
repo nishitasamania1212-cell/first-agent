@@ -1,0 +1,220 @@
+# apollo
+
+- Type ID: `apollo`
+- Kind: `action`
+- Credentials: required as `credentials: { name, id }`; `name` must be one of: `apollo`
+- Feedback mock: required
+
+Resolve the credential through [integration selection](integrations.md); never ask the user to copy a credential ID.
+
+## Props
+
+- `resource`: options; required
+  - Values: `person`, `organization`, `contact`, `account`, `opportunity`, `sequence`, `task`, `emailAccount`
+- `operation`: options; required; when resource=person
+  - Values: `search`, `enrich`, `bulkEnrich`
+- `operation`: options; required; when resource=organization
+  - Values: `search`, `enrich`, `bulkEnrich`
+- `operation`: options; required; when resource=contact
+  - Values: `create`, `update`, `search`, `bulkCreate`, `bulkUpdate`
+- `operation`: options; required; when resource=account
+  - Values: `create`, `update`, `search`, `bulkCreate`, `bulkUpdate`
+- `operation`: options; required; when resource=opportunity
+  - Values: `create`, `search`, `get`, `update`
+- `operation`: options; required; when resource=sequence
+  - Values: `search`, `addContacts`
+- `operation`: options; required; when resource=task
+  - Values: `create`, `search`
+- `operation`: options; required; when resource=emailAccount
+  - Values: `list`
+- `personTitles`: array; optional; when resource=person, operation=search
+- `includeSimilarTitles`: boolean; optional; when resource=person, operation=search
+- `personSeniorities`: checkbox; optional; when resource=person, operation=search
+  - Values: `owner`, `founder`, `c_suite`, `partner`, `vp`, `head`, `director`, `manager`, `senior`, `entry`, `intern`
+- `personLocations`: array; optional; when resource=person, operation=search
+- `keywords`: string; optional; when resource=person, operation=search
+- `organizationDomains`: array; optional; when resource=person, operation=search
+- `organizationIds`: array; optional; when resource=person, operation=search
+- `organizationLocations`: array; optional; when resource=person, operation=search
+- `organizationEmployeeRanges`: array; optional; when resource=person, operation=search
+- `contactEmailStatus`: checkbox; optional; when resource=person, operation=search
+  - Values: `verified`, `unverified`, `likely to engage`, `unavailable`
+- `additionalFilters`: json; optional; when resource=person, operation=search
+- `page`: number; optional; when resource=person, operation=search
+- `perPage`: number; optional; when resource=person, operation=search
+- `personId`: string; optional; when resource=person, operation=enrich
+- `email`: string; optional; when resource=person, operation=enrich
+- `linkedinUrl`: string; optional; when resource=person, operation=enrich
+- `firstName`: string; optional; when resource=person, operation=enrich
+- `lastName`: string; optional; when resource=person, operation=enrich
+- `name`: string; optional; when resource=person, operation=enrich
+- `organizationName`: string; optional; when resource=person, operation=enrich
+- `domain`: string; optional; when resource=person, operation=enrich
+- `revealPersonalEmails`: boolean; optional; when resource=person, operation=enrich
+- `people`: json; required; when resource=person, operation=bulkEnrich
+- `revealPersonalEmails`: boolean; optional; when resource=person, operation=bulkEnrich
+- `organizationName`: string; optional; when resource=organization, operation=search
+- `organizationDomains`: array; optional; when resource=organization, operation=search
+- `keywordTags`: array; optional; when resource=organization, operation=search
+- `organizationLocations`: array; optional; when resource=organization, operation=search
+- `organizationIds`: array; optional; when resource=organization, operation=search
+- `organizationEmployeeRanges`: array; optional; when resource=organization, operation=search
+- `additionalFilters`: json; optional; when resource=organization, operation=search
+- `page`: number; optional; when resource=organization, operation=search
+- `perPage`: number; optional; when resource=organization, operation=search
+- `domain`: string; optional; when resource=organization, operation=enrich
+- `website`: string; optional; when resource=organization, operation=enrich
+- `linkedinUrl`: string; optional; when resource=organization, operation=enrich
+- `name`: string; optional; when resource=organization, operation=enrich
+- `domains`: array; optional; when resource=organization, operation=bulkEnrich
+- `organizations`: json; optional; when resource=organization, operation=bulkEnrich
+- `firstName`: string; optional; when resource=contact, operation=create
+- `lastName`: string; optional; when resource=contact, operation=create
+- `email`: string; optional; when resource=contact, operation=create
+- `title`: string; optional; when resource=contact, operation=create
+- `organizationName`: string; optional; when resource=contact, operation=create
+- `accountId`: string; optional; when resource=contact, operation=create
+- `websiteUrl`: string; optional; when resource=contact, operation=create
+- `labelNames`: array; optional; when resource=contact, operation=create
+- `contactStageId`: string; optional; when resource=contact, operation=create
+- `address`: string; optional; when resource=contact, operation=create
+- `directPhone`: string; optional; when resource=contact, operation=create
+- `corporatePhone`: string; optional; when resource=contact, operation=create
+- `mobilePhone`: string; optional; when resource=contact, operation=create
+- `homePhone`: string; optional; when resource=contact, operation=create
+- `otherPhone`: string; optional; when resource=contact, operation=create
+- `typedCustomFields`: json; optional; when resource=contact, operation=create
+- `runDedupe`: boolean; optional; when resource=contact, operation=create
+- `contactId`: string; required; when resource=contact, operation=update
+- `firstName`: string; optional; when resource=contact, operation=update
+- `lastName`: string; optional; when resource=contact, operation=update
+- `email`: string; optional; when resource=contact, operation=update
+- `title`: string; optional; when resource=contact, operation=update
+- `organizationName`: string; optional; when resource=contact, operation=update
+- `accountId`: string; optional; when resource=contact, operation=update
+- `websiteUrl`: string; optional; when resource=contact, operation=update
+- `labelNames`: array; optional; when resource=contact, operation=update
+- `contactStageId`: string; optional; when resource=contact, operation=update
+- `address`: string; optional; when resource=contact, operation=update
+- `directPhone`: string; optional; when resource=contact, operation=update
+- `corporatePhone`: string; optional; when resource=contact, operation=update
+- `mobilePhone`: string; optional; when resource=contact, operation=update
+- `homePhone`: string; optional; when resource=contact, operation=update
+- `otherPhone`: string; optional; when resource=contact, operation=update
+- `typedCustomFields`: json; optional; when resource=contact, operation=update
+- `keywords`: string; optional; when resource=contact, operation=search
+- `contactStageIds`: array; optional; when resource=contact, operation=search
+- `contactLabelIds`: array; optional; when resource=contact, operation=search
+- `sortByField`: options; optional; when resource=contact, operation=search
+  - Values: `contact_last_activity_date`, `contact_email_last_opened_at`, `contact_email_last_clicked_at`, `contact_created_at`, `contact_updated_at`
+- `sortAscending`: boolean; optional; when resource=contact, operation=search
+- `page`: number; optional; when resource=contact, operation=search
+- `perPage`: number; optional; when resource=contact, operation=search
+- `contacts`: json; required; when resource=contact, operation=bulkCreate
+- `appendLabelNames`: array; optional; when resource=contact, operation=bulkCreate
+- `ownerId`: string; optional; when resource=contact, operation=bulkCreate
+- `runDedupe`: boolean; optional; when resource=contact, operation=bulkCreate
+- `contactAttributes`: json; optional; when resource=contact, operation=bulkUpdate
+- `contactIds`: array; optional; when resource=contact, operation=bulkUpdate
+- `sharedFields`: json; optional; when resource=contact, operation=bulkUpdate
+- `runAsync`: boolean; optional; when resource=contact, operation=bulkUpdate
+- `name`: string; optional; when resource=account, operation=create
+- `domain`: string; optional; when resource=account, operation=create
+- `ownerId`: string; optional; when resource=account, operation=create
+- `accountStageId`: string; optional; when resource=account, operation=create
+- `phone`: string; optional; when resource=account, operation=create
+- `address`: string; optional; when resource=account, operation=create
+- `typedCustomFields`: json; optional; when resource=account, operation=create
+- `accountId`: string; required; when resource=account, operation=update
+- `name`: string; optional; when resource=account, operation=update
+- `domain`: string; optional; when resource=account, operation=update
+- `ownerId`: string; optional; when resource=account, operation=update
+- `accountStageId`: string; optional; when resource=account, operation=update
+- `phone`: string; optional; when resource=account, operation=update
+- `address`: string; optional; when resource=account, operation=update
+- `typedCustomFields`: json; optional; when resource=account, operation=update
+- `organizationName`: string; optional; when resource=account, operation=search
+- `accountStageIds`: array; optional; when resource=account, operation=search
+- `accountLabelIds`: array; optional; when resource=account, operation=search
+- `sortByField`: options; optional; when resource=account, operation=search
+  - Values: `account_last_activity_date`, `account_created_at`, `account_updated_at`
+- `sortAscending`: boolean; optional; when resource=account, operation=search
+- `page`: number; optional; when resource=account, operation=search
+- `perPage`: number; optional; when resource=account, operation=search
+- `accounts`: json; required; when resource=account, operation=bulkCreate
+- `appendLabelNames`: array; optional; when resource=account, operation=bulkCreate
+- `runDedupe`: boolean; optional; when resource=account, operation=bulkCreate
+- `accountAttributes`: json; optional; when resource=account, operation=bulkUpdate
+- `accountIds`: array; optional; when resource=account, operation=bulkUpdate
+- `sharedFields`: json; optional; when resource=account, operation=bulkUpdate
+- `runAsync`: boolean; optional; when resource=account, operation=bulkUpdate
+- `name`: string; required; when resource=opportunity, operation=create
+- `ownerId`: string; optional; when resource=opportunity, operation=create
+- `accountId`: string; optional; when resource=opportunity, operation=create
+- `amount`: string; optional; when resource=opportunity, operation=create
+- `opportunityStageId`: string; optional; when resource=opportunity, operation=create
+- `closedDate`: string; optional; when resource=opportunity, operation=create
+- `typedCustomFields`: json; optional; when resource=opportunity, operation=create
+- `name`: string; optional; when resource=opportunity, operation=search
+- `accountIds`: array; optional; when resource=opportunity, operation=search
+- `ownerIds`: array; optional; when resource=opportunity, operation=search
+- `opportunityStageIds`: array; optional; when resource=opportunity, operation=search
+- `dealStatus`: options; optional; when resource=opportunity, operation=search
+  - Values: `any`, `open`, `closed`
+- `sortByField`: options; optional; when resource=opportunity, operation=search
+  - Values: `opportunity_created_at`, `opportunity_updated_at`, `opportunity_close_date`, `amount`, `is_closed`, `is_won`
+- `sortAscending`: boolean; optional; when resource=opportunity, operation=search
+- `additionalFilters`: json; optional; when resource=opportunity, operation=search
+- `page`: number; optional; when resource=opportunity, operation=search
+- `perPage`: number; optional; when resource=opportunity, operation=search
+- `opportunityId`: string; required; when resource=opportunity, operation=get
+- `opportunityId`: string; required; when resource=opportunity, operation=update
+- `name`: string; optional; when resource=opportunity, operation=update
+- `ownerId`: string; optional; when resource=opportunity, operation=update
+- `accountId`: string; optional; when resource=opportunity, operation=update
+- `amount`: string; optional; when resource=opportunity, operation=update
+- `opportunityStageId`: string; optional; when resource=opportunity, operation=update
+- `closedDate`: string; optional; when resource=opportunity, operation=update
+- `typedCustomFields`: json; optional; when resource=opportunity, operation=update
+- `name`: string; optional; when resource=sequence, operation=search
+- `page`: number; optional; when resource=sequence, operation=search
+- `perPage`: number; optional; when resource=sequence, operation=search
+- `sequenceId`: string; required; when resource=sequence, operation=addContacts
+- `contactIds`: array; optional; when resource=sequence, operation=addContacts
+- `labelNames`: array; optional; when resource=sequence, operation=addContacts
+- `emailAccountId`: string; required; when resource=sequence, operation=addContacts
+- `enrollmentStatus`: options; optional; when resource=sequence, operation=addContacts
+  - Values: `active`, `paused`
+- `autoUnpauseAt`: string; optional; when resource=sequence, operation=addContacts
+- `enrollmentOverrides`: checkbox; optional; when resource=sequence, operation=addContacts
+  - Values: `sequence_no_email`, `sequence_unverified_email`, `sequence_job_change`, `sequence_active_in_other_campaigns`, `sequence_finished_in_other_campaigns`, `sequence_same_company_in_same_campaign`, `contacts_without_ownership_permission`, `add_if_in_queue`, `contact_verification_skipped`
+- `userId`: string; required; when resource=task, operation=create
+- `contactId`: string; required; when resource=task, operation=create
+- `taskType`: options; required; when resource=task, operation=create
+  - Values: `call`, `outreach_manual_email`, `linkedin_step_connect`, `linkedin_step_message`, `linkedin_step_view_profile`, `linkedin_step_interact_post`, `action_item`
+- `taskStatus`: options; optional; when resource=task, operation=create
+  - Values: `scheduled`, `completed`, `skipped`
+- `dueAt`: string; required; when resource=task, operation=create
+- `priority`: options; optional; when resource=task, operation=create
+  - Values: `high`, `medium`, `low`
+- `title`: string; optional; when resource=task, operation=create
+- `note`: string; optional; when resource=task, operation=create
+- `sortByField`: options; optional; when resource=task, operation=search
+  - Values: `task_due_at`, `task_priority`
+- `page`: number; optional; when resource=task, operation=search
+- `perPage`: number; optional; when resource=task, operation=search
+- `pauseAfterExecution`: boolean; optional
+
+## Example
+
+```ts
+new Step({
+  id: 'apollo',
+  name: 'apollo',
+  type: 'apollo',
+  credentials: { name: 'apollo', id: 'credential-id' },
+  params: { /* use the required props and conditional values above */ },
+});
+```
+
+Further reading: [Culvii apollo node](https://culvii.com/docs/nodes/connectors/apollo/).

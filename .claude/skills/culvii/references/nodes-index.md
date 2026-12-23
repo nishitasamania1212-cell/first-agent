@@ -1,0 +1,62 @@
+# Node index
+
+Generated from the Culvii node catalog. Open the exact node page before authoring its params.
+
+- [`apollo`](node-apollo.md) — action; credentials required; feedback mock required
+- [`argocd`](node-argocd.md) — action; credentials required; feedback mock required
+- [`buffer`](node-buffer.md) — action; credentials required; feedback mock required
+- [`clickupDoc`](node-clickup-doc.md) — action; credentials required; feedback mock required
+- [`clickupTicket`](node-clickup-ticket.md) — action; credentials required; feedback mock required
+- [`confluence`](node-confluence.md) — action; credentials required; feedback mock required
+- [`core.agent`](node-core-agent.md) — action
+- [`core.browserAutomation`](node-core-browser-automation.md) — action; feedback mock required
+- [`core.code`](node-core-code.md) — action
+- [`core.http`](node-core-http.md) — action; feedback mock required
+- [`core.if`](node-core-if.md) — action
+- [`core.jwt`](node-core-jwt.md) — action
+- [`core.loop`](node-core-loop.md) — action
+- [`core.loopBreak`](node-core-loop-break.md) — action
+- [`core.loopContinue`](node-core-loop-continue.md) — action
+- [`core.loopOutput`](node-core-loop-output.md) — action
+- [`core.merge`](node-core-merge.md) — action
+- [`core.set`](node-core-set.md) — action
+- [`core.switch`](node-core-switch.md) — action
+- [`costExplorer`](node-cost-explorer.md) — action; credentials required; feedback mock required
+- [`cronTrigger`](node-cron-trigger.md) — trigger
+- [`elasticsearch`](node-elasticsearch.md) — action; credentials required; feedback mock required
+- [`gcp`](node-gcp.md) — action; credentials required; feedback mock required
+- [`github`](node-github.md) — action; credentials required; feedback mock required
+- [`githubPollTrigger`](node-github-poll-trigger.md) — trigger; credentials required; feedback mock required
+- [`githubWebhookTrigger`](node-github-webhook-trigger.md) — trigger; credentials required; feedback mock required
+- [`gmail`](node-gmail.md) — action; credentials required; feedback mock required
+- [`gmailTrigger`](node-gmail-trigger.md) — trigger; credentials required; feedback mock required
+- [`googleCalendar`](node-google-calendar.md) — action; credentials required; feedback mock required
+- [`googleDocs`](node-google-docs.md) — action; credentials required; feedback mock required
+- [`googleSecOps`](node-google-sec-ops.md) — action; credentials required; feedback mock required
+- [`googleSecOpsTrigger`](node-google-sec-ops-trigger.md) — trigger; credentials required; feedback mock required
+- [`googleWorkspace`](node-google-workspace.md) — action; credentials required; feedback mock required
+- [`grafanaDashboard`](node-grafana-dashboard.md) — action; credentials required; feedback mock required
+- [`grafanaDataSource`](node-grafana-data-source.md) — action; credentials required; feedback mock required
+- [`grafanaQuery`](node-grafana-query.md) — action; credentials required; feedback mock required
+- [`hibp.listDomains`](node-hibp-list-domains.md) — action; credentials required; feedback mock required
+- [`hibp.stealerLogs`](node-hibp-stealer-logs.md) — action; credentials required; feedback mock required
+- [`hubspot`](node-hubspot.md) — action; credentials required; feedback mock required
+- [`jira`](node-jira.md) — action; credentials required; feedback mock required
+- [`kubernetes`](node-kubernetes.md) — action; credentials required; feedback mock required
+- [`linkedin`](node-linkedin.md) — action; credentials required; feedback mock required
+- [`manualTrigger`](node-manual-trigger.md) — trigger
+- [`microsoftEntra`](node-microsoft-entra.md) — action; credentials required; feedback mock required
+- [`microsoftOutlook`](node-microsoft-outlook.md) — action; credentials required; feedback mock required
+- [`microsoftOutlookTrigger`](node-microsoft-outlook-trigger.md) — trigger; credentials required; feedback mock required
+- [`microsoftSharepoint`](node-microsoft-sharepoint.md) — action; credentials required; feedback mock required
+- [`onionsearch`](node-onionsearch.md) — action; credentials required; feedback mock required
+- [`prometheus`](node-prometheus.md) — action; credentials required; feedback mock required
+- [`s3`](node-s3.md) — action; credentials required; feedback mock required
+- [`slack`](node-slack.md) — action; credentials required; feedback mock required
+- [`slackEventsTrigger`](node-slack-events-trigger.md) — trigger; credentials required; feedback mock required
+- [`slackInteractionsTrigger`](node-slack-interactions-trigger.md) — trigger; credentials required; feedback mock required
+- [`slackTrigger`](node-slack-trigger.md) — trigger; credentials required; feedback mock required
+- [`supabase`](node-supabase.md) — action; credentials required; feedback mock required
+- [`twilio`](node-twilio.md) — action; credentials required; feedback mock required
+- [`waitTimer`](node-wait-timer.md) — action
+- [`webhookTrigger`](node-webhook-trigger.md) — trigger
